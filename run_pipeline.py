@@ -119,7 +119,7 @@ def run():
             from training.predict import main as predict
 
             arguments = ["--ckpt_dir", _env("PREDICT_CKPT_DIR") or "./output/finetune",
-                         "--dataset", _env("PREDICT_DATASET") or "ViTextVQA",
+                         "--dataset", _env("PREDICT_DATASET") or _env("DATASET_NAME") or "ViTextVQA",
                          "--split", _env("PREDICT_SPLIT") or "both"]
             if _env("PREDICT_BATCH_SIZE"):
                 arguments += ["--batch_size", _env("PREDICT_BATCH_SIZE")]
