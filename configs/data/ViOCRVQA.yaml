@@ -1,4 +1,8 @@
 dataset_name: ViOCRVQA
+# Ground truth for evaluation only; keep the public prediction split unchanged.
+# Source: https://drive.google.com/drive/folders/1sQKGd1nn27ggkdv6b4g7LLE1-MOuc9Xb
+test_gt:
+  drive_id: '1Iswzu3ABK2HSUgX65qOszVpnZKL24t_W'
 dataset:
   train:
     dir: ''

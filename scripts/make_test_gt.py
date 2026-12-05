@@ -4,7 +4,8 @@ The test annotation JSON (configs/data/<DATASET>.yaml, dataset.test) already hol
 (OpenViVQA: the 3536-question subset with GT). It is taken from the prepared data
 (<data_dir>/processed/<DATASET>/<DATASET>_test.json) or downloaded, and written as
 {"annotations": [{"id", "answers"}]}, the format of eval_gt/ViTextVQA_test_gt.json, so the scoring
-is the same as for ViTextVQA. An existing file is kept.
+is the same as for ViTextVQA. An existing file is kept. When configured,
+test_gt.drive_id supplies evaluation-only answers separately from dataset.test.
 
 Usage:  python scripts/make_test_gt.py --dataset OpenViVQA
 """
@@ -20,10 +21,22 @@ ROOT = Path.cwd()  # repo root (the notebook runs it from /content/ViSceT5, at a
 
 
 def source(dataset, data_dir):
+    config = yaml.safe_load(open(ROOT / "configs" / "data" / f"{dataset}.yaml", encoding="utf-8"))
+    gt_id = str((config.get("test_gt") or {}).get("drive_id") or "").strip()
+    if gt_id:
+        # Do not overwrite the prepared prediction split with evaluation answers.
+        path = Path(data_dir) / "test_gt" / f"{dataset}_test.json"
+        if path.is_file():
+            return path
+        import gdown
+        path.parent.mkdir(parents=True, exist_ok=True)
+        gdown.download(id=gt_id, output=str(path), quiet=True)
+        if not path.is_file():
+            raise RuntimeError(f"Could not download configured test ground truth for {dataset}")
+        return path
     path = Path(data_dir) / "processed" / dataset / f"{dataset}_test.json"
     if path.is_file():
         return path
-    config = yaml.safe_load(open(ROOT / "configs" / "data" / f"{dataset}.yaml", encoding="utf-8"))
     drive_id = str(config["dataset"]["test"].get("drive_id") or "").split(",")[0].strip()
     if not drive_id:
         return None
