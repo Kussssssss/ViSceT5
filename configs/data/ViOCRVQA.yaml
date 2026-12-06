@@ -1,23 +1,22 @@
 dataset_name: ViOCRVQA
-# Main dataset source (train.json, dev.json, images.zip):
-# https://drive.google.com/drive/folders/1sQKGd1nn27ggkdv6b4g7LLE1-MOuc9Xb
+# Main dataset source (train.json, dev.json, test.json, test_gt.json, bf_all_img.zip):
+# https://drive.google.com/drive/folders/1g6eEz2FaMlJGDQDREhqoFDErcfbmTZ52
 # Ground truth for evaluation only; keep the public prediction split unchanged.
-# Source: https://drive.google.com/drive/folders/1sQKGd1nn27ggkdv6b4g7LLE1-MOuc9Xb
 test_gt:
-  drive_id: '1Iswzu3ABK2HSUgX65qOszVpnZKL24t_W'
+  drive_id: '1rseCTwKpcGKtyzXhfOIx8MOLWNsW9OtB'
 dataset:
   train:
     dir: ''
-    drive_id: '1FqNdbmCXV1pvKgdmQNP9mbPpOPSxwKpq'
+    drive_id: '1xA96YUKEnW6A6LhwW7L1ZmgljmhF_lfB'
   validation:
     dir: ''
-    drive_id: '1yq-cy5C12bkHsFWEmk6rGdTOwiP-jU0f'
+    drive_id: '13fZhbKl-yLVkT_M-ZG4MkiEa1Agnw_dg'
   test:
     dir: ''
-    drive_id: '1nkF3J3Hzft-YaMhvsciudDXT_E2Xb2m9'
+    drive_id: '1vFIPCeNRvdXvcbsDZa8PK_vwbio916E8'
 image:
   dir: ''
-  drive_id: '1_M-0S6QtfB0_SEfJg_H4Zaw6JpwO3TrM'
+  drive_id: '1Gza5K3HBYKes36wefWnBpMP-dCLej6aW'
 ocr:
   dir: ''
-  drive_id: '19-AZZOo4xGCz-GDVram_dLmItqbG0bJG'
+  drive_id: '1FlGtfhwFI1VTW2CBg2WQcoYzOtJhe4JQ'
