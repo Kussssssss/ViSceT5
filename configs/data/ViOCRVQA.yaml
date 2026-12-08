@@ -2,16 +2,16 @@ dataset_name: ViOCRVQA
 dataset:
   train:
     dir: ''
-    drive_id: '1AmUO_fg9qEOP4G70cE48d7Z-cAs_JPZd'
+    drive_id: '1xA96YUKEnW6A6LhwW7L1ZmgljmhF_lfB'
   validation:
     dir: ''
-    drive_id: '1tQ8GLCrYyWFKGCfHrcBGwfFc7u3MPkTY'
+    drive_id: '13fZhbKl-yLVkT_M-ZG4MkiEa1Agnw_dg'
   test:
     dir: ''
-    drive_id: '1nkF3J3Hzft-YaMhvsciudDXT_E2Xb2m9'
+    drive_id: '1vFIPCeNRvdXvcbsDZa8PK_vwbio916E8'
 image:
   dir: ''
-  drive_id: '1rczFOb3eipPEiQdeZWczJXN2LJ2hsogG'
+  drive_id: '1Gza5K3HBYKes36wefWnBpMP-dCLej6aW'
 ocr:
   dir: ''
-  drive_id: '19-AZZOo4xGCz-GDVram_dLmItqbG0bJG'
+  drive_id: '1FlGtfhwFI1VTW2CBg2WQcoYzOtJhe4JQ'
