@@ -865,6 +865,19 @@ def test_notebook_switches_reach_the_training_arguments(monkeypatch):
     assert (train_args.per_device_train_batch_size, train_args.gradient_accumulation_steps) == (4, 2)
 
 
+def test_no_image_switch_reaches_the_training_arguments(monkeypatch):
+    from run_pipeline import training_arguments
+
+    monkeypatch.setenv("ABLATION_USE_IMAGE", "false")
+    arguments = training_arguments()
+    assert arguments[arguments.index("--ablation_use_image") + 1] == "false"
+    parser = HfArgumentParser((ModelArguments, DataArguments, CustomTrainingArguments))
+    model_args, _, _ = parse_args_with_yaml_and_cli(parser, arguments)
+    assert model_args.ablation_use_image is False
+    monkeypatch.delenv("ABLATION_USE_IMAGE")
+    assert "--ablation_use_image" not in training_arguments()
+
+
 def _reference_twc(logits, o2r_blocks, r2o_blocks):
     """TWA loss_accuracy: create_batch_labels (block-diagonal, cross-sample 0, PAD rows/columns -1)
     + mean sigmoid BCE in both directions over the cells != -1."""

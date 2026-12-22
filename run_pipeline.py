@@ -34,6 +34,7 @@ def training_arguments():
         "PER_DEVICE_TRAIN_BATCH_SIZE": "per_device_train_batch_size",
         "GRADIENT_ACCUMULATION_STEPS": "gradient_accumulation_steps",
         "PER_DEVICE_EVAL_BATCH_SIZE": "per_device_eval_batch_size",
+        "ABLATION_USE_IMAGE": "ablation_use_image",
         "ABLATION_USE_QACLIP": "ablation_use_qaclip",
         "ABLATION_USE_OCR": "ablation_use_ocr",
         "OCR_USE_CHAR": "ocr_use_char",
